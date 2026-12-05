@@ -1,0 +1,346 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#101426">
+  <meta name="description" content="SMMBOOSTING customer and admin dashboard">
+  <title>SMMBOOSTING</title>
+  <link rel="stylesheet" href="assets/style.css">
+</head>
+
+<body>
+
+  <header>
+    <h2>SMMBOOSTING</h2>
+    <button id="logoutBtn" hidden>Logout</button>
+  </header>
+
+  <main>
+
+    <!-- AUTHENTICATION -->
+    <section id="auth">
+      <div class="panel">
+        <p class="eyebrow">WELCOME TO SMMBOOSTING</p>
+        <h1>Create Your Account</h1>
+
+        <div id="registerForm">
+          <h2>Register</h2>
+          <input id="regUsername" type="text" placeholder="Username">
+          <input id="regEmail" type="email" placeholder="Email">
+          <input id="regPassword" type="password" placeholder="Password (8+ characters)">
+          <button id="registerBtn">Create Account</button>
+        </div>
+
+        <hr>
+
+        <div id="loginForm">
+          <h2>Login</h2>
+          <input id="loginEmail" type="email" placeholder="Email">
+          <input id="loginPassword" type="password" placeholder="Password">
+          <button id="loginBtn">Login</button>
+        </div>
+
+        <p id="message"></p>
+      </div>
+    </section>
+
+
+    <!-- CUSTOMER DASHBOARD -->
+    <section id="dashboard" hidden>
+
+      <div class="panel">
+        <p class="eyebrow">CUSTOMER DASHBOARD</p>
+        <h1>Hello, <span id="username">User</span>!</h1>
+        <p>Account status: <b id="accountStatus">-</b></p>
+
+        <p class="balance-label">Available Balance</p>
+        <h1 class="balance">
+          ₱<span id="balance">0.00</span>
+        </h1>
+
+        <p id="roleText"></p>
+      </div>
+
+      <!-- SERVICES -->
+      <div class="panel">
+        <h2>Available Services</h2>
+        <input id="serviceSearch" type="search" placeholder="Search services...">
+        <div id="servicesList">
+          Loading services...
+        </div>
+      </div>
+
+      <!-- ORDERS -->
+      <div class="panel">
+        <h2>My Orders</h2>
+        <div id="ordersList">
+          Loading orders...
+        </div>
+      </div>
+
+      <p id="dashboardMessage"></p>
+
+    </section>
+
+
+    <!-- ADMIN DASHBOARD -->
+    <section id="adminDashboard" hidden>
+
+      <div class="panel">
+        <p class="eyebrow">ADMIN CONTROL CENTER</p>
+        <h1>Admin Dashboard</h1>
+        <p>Manage your SMMBOOSTING platform.</p>
+      </div>
+
+
+      <!-- OVERVIEW -->
+      <div class="panel">
+        <h2>Overview</h2>
+
+        <div class="admin-stats">
+          <div class="stat-card">
+            <small>Total Users</small>
+            <h2 id="totalUsers">0</h2>
+          </div>
+
+          <div class="stat-card">
+            <small>Total Orders</small>
+            <h2 id="totalOrders">0</h2>
+          </div>
+
+          <div class="stat-card">
+            <small>Total Services</small>
+            <h2 id="totalServices">0</h2>
+          </div>
+
+          <div class="stat-card">
+            <small>Open Tickets</small>
+            <h2 id="totalTickets">0</h2>
+          </div>
+        </div>
+
+        <button id="refreshAdminBtn">Refresh Overview</button>
+      </div>
+
+
+      <!-- USER MANAGEMENT -->
+      <div class="panel">
+        <h2>User Management</h2>
+
+        <input id="userSearch" placeholder="Search username or user ID">
+
+        <div id="usersList">
+          Loading users...
+        </div>
+
+        <hr>
+
+        <h3>Change User Status</h3>
+
+        <input id="statusUserId" placeholder="Customer User ID">
+
+        <select id="newUserStatus">
+          <option value="active">Active</option>
+          <option value="suspended">Suspended</option>
+          <option value="banned">Banned</option>
+        </select>
+
+        <button id="updateUserStatusBtn">Update Status</button>
+      </div>
+
+
+      <!-- WALLET MANAGEMENT -->
+      <div class="panel">
+        <h2>Wallet Management</h2>
+
+        <input id="walletUserId" placeholder="Customer User ID">
+
+        <select id="walletAction">
+          <option value="credit">Add Balance</option>
+          <option value="debit">Deduct Balance</option>
+        </select>
+
+        <input
+          id="walletAmount"
+          type="number"
+          min="0.01"
+          step="0.01"
+          placeholder="Amount"
+        >
+
+        <input
+          id="walletDescription"
+          placeholder="Transaction description"
+        >
+
+        <button id="adjustWalletBtn">Apply Wallet Adjustment</button>
+
+        <div id="walletHistory"></div>
+      </div>
+
+
+      <!-- CATEGORIES -->
+      <div class="panel">
+        <h2>Category Management</h2>
+
+        <input id="categoryName" placeholder="Category name">
+
+        <input
+          id="categorySort"
+          type="number"
+          value="0"
+          placeholder="Sort order"
+        >
+
+        <button id="addCategoryBtn">Add Category</button>
+
+        <div id="categoriesList"></div>
+      </div>
+
+
+      <!-- SERVICES MANAGEMENT -->
+      <div class="panel">
+        <h2>Service Management</h2>
+
+        <input id="serviceId" type="hidden">
+
+        <input id="serviceName" placeholder="Service name">
+
+        <textarea
+          id="serviceDescription"
+          placeholder="Service description"
+        ></textarea>
+
+        <select id="serviceCategory">
+          <option value="">Select category</option>
+        </select>
+
+        <select id="serviceProvider">
+          <option value="">Select provider</option>
+        </select>
+
+        <input
+          id="providerServiceId"
+          placeholder="Provider service ID"
+        >
+
+        <input
+          id="servicePrice"
+          type="number"
+          min="0"
+          step="0.01"
+          placeholder="Price"
+        >
+
+        <input
+          id="serviceMin"
+          type="number"
+          min="1"
+          placeholder="Minimum quantity"
+        >
+
+        <input
+          id="serviceMax"
+          type="number"
+          min="1"
+          placeholder="Maximum quantity"
+        >
+
+        <input id="serviceSpeed" placeholder="Speed">
+
+        <label>
+          <input id="serviceActive" type="checkbox" checked>
+          Active
+        </label>
+
+        <button id="saveServiceBtn">Save Service</button>
+        <button id="clearServiceBtn">Clear Form</button>
+
+        <div id="adminServicesList"></div>
+      </div>
+
+
+      <!-- PROVIDERS -->
+      <div class="panel">
+        <h2>Provider Management</h2>
+
+        <input id="providerName" placeholder="Provider name">
+
+        <input
+          id="providerUrl"
+          type="url"
+          placeholder="Provider API URL"
+        >
+
+        <label>
+          <input id="providerEnabled" type="checkbox" checked>
+          Enabled
+        </label>
+
+        <button id="addProviderBtn">Add Provider</button>
+
+        <div id="providersList"></div>
+
+        <p>
+          Provider secret API keys must be stored securely on the server,
+          never in this page or app.js.
+        </p>
+      </div>
+
+
+      <!-- ALL ORDERS -->
+      <div class="panel">
+        <h2>All Orders</h2>
+
+        <input
+          id="orderSearch"
+          placeholder="Search order ID or customer ID"
+        >
+
+        <div id="adminOrdersList"></div>
+      </div>
+
+
+      <!-- SUPPORT TICKETS -->
+      <div class="panel">
+        <h2>Support Tickets</h2>
+
+        <div id="ticketsList"></div>
+
+        <input id="ticketId" placeholder="Ticket ID">
+
+        <textarea
+          id="ticketReply"
+          placeholder="Write your reply"
+        ></textarea>
+
+        <select id="ticketStatus">
+          <option value="open">Open</option>
+          <option value="answered">Answered</option>
+          <option value="closed">Closed</option>
+        </select>
+
+        <button id="replyTicketBtn">Send Reply / Update Ticket</button>
+      </div>
+
+      <p id="adminMessage"></p>
+
+    </section>
+
+  </main>
+
+
+  <!-- SUPABASE -->
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
+  <!-- APP CONFIGURATION -->
+  <script src="assets/config.js"></script>
+
+  <!-- APPLICATION -->
+  <script src="assets/app.js"></script>
+
+</body>
+          </html>
+          
