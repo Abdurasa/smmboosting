@@ -138,11 +138,15 @@ async function loadProfile() {
   if ($("roleText")) $("roleText").textContent = profile.role || "customer";
   if ($("accountStatus")) $("accountStatus").textContent = profile.status || "active";
 
+  try {
   await loadCustomerDashboard();
+} catch (error) {
+  console.error("Customer dashboard error:", error);
+}
 
-  if (profile.role === "admin") {
-    await loadAdminDashboard();
-  }
+if (profile.role === "admin") {
+  await loadAdminDashboard();
+}
 }
 
 // -------------------------
