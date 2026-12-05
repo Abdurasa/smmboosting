@@ -1,0 +1,168 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#101426">
+<title>SMMBOOSTING</title>
+<link rel="manifest" href="manifest.json">
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#0d1221;color:#f5f6ff;font-family:Arial,sans-serif}
+header{background:#151d33;padding:20px;display:flex;justify-content:space-between;align-items:center}
+.logo{font-size:21px;font-weight:900;color:#a78bfa}
+main{max-width:900px;margin:auto;padding:20px}
+h2{margin-top:25px}
+.card{background:#18223a;padding:18px;border-radius:14px;margin:12px 0}
+.stats{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
+.stat{background:#202b46;padding:16px;border-radius:12px}
+.stat strong{display:block;font-size:24px;color:#a78bfa;margin-top:8px}
+input,select{width:100%;padding:13px;margin:8px 0;background:#101a30;color:white;border:1px solid #394766;border-radius:8px}
+button{background:#8058e9;color:white;padding:12px 16px;border:0;border-radius:8px;font-weight:bold;cursor:pointer;margin:4px}
+button.secondary{background:#303c58}
+button.danger{background:#b64158}
+nav{display:flex;flex-wrap:wrap;gap:5px}
+.item{padding:13px;border-bottom:1px solid #303b55}
+.small{color:#a9b4cc;font-size:13px}
+.hidden{display:none}
+footer{text-align:center;padding:25px;color:#8893ac}
+</style>
+</head>
+<body>
+<header>
+ <div class="logo">SMMBOOSTING</div>
+ <button class="secondary" onclick="toggleRole()">Switch View</button>
+</header>
+
+<main>
+ <div class="card">
+  <div class="small">WELCOME TO</div>
+  <h1>SMMBOOSTING 🚀</h1>
+  <p class="small">Your Social Media Marketing Dashboard</p>
+  <nav>
+   <button onclick="showPage('home')">Dashboard</button>
+   <button onclick="showPage('order')">New Order</button>
+   <button onclick="showPage('orders')">My Orders</button>
+   <button id="adminTab" onclick="showPage('admin')">Admin</button>
+  </nav>
+ </div>
+
+ <section id="home">
+  <h2>Dashboard</h2>
+  <div class="stats">
+   <div class="stat">Demo Balance<strong>₱<span id="balance">0</span></strong></div>
+   <div class="stat">Total Orders<strong id="total">0</strong></div>
+  </div>
+  <div class="card">
+   <h3>Welcome!</h3>
+   <p class="small">Manage your sample marketing orders here.</p>
+   <button onclick="showPage('order')">Create New Order</button>
+  </div>
+ </section>
+
+ <section id="order" class="hidden">
+  <h2>New Order</h2>
+  <div class="card">
+   <label>Choose Service</label>
+   <select id="service">
+    <option value="Facebook Page Promotion">Facebook Page Promotion</option>
+    <option value="Social Media Content Design">Social Media Content Design</option>
+    <option value="Video Editing">Video Editing</option>
+    <option value="Social Media Management">Social Media Management</option>
+   </select>
+   <label>Social Media Link / Project URL</label>
+   <input id="link" placeholder="https://example.com">
+   <label>Quantity / Package</label>
+   <select id="quantity">
+    <option value="1">Basic Package</option>
+    <option value="2">Standard Package</option>
+    <option value="3">Premium Package</option>
+   </select>
+   <button onclick="placeOrder()">Submit Demo Order</button>
+   <p class="small">Demo only. No payment or real service is processed.</p>
+  </div>
+ </section>
+
+ <section id="orders" class="hidden">
+  <h2>My Orders</h2>
+  <div id="orderList" class="card">No orders yet.</div>
+ </section>
+
+ <section id="admin" class="hidden">
+  <h2>Admin Dashboard</h2>
+  <div class="card">
+   <p><b>Demo administrator view</b></p>
+   <p class="small">This is not protected by real authentication. Do not use for real customer data.</p>
+   <div class="stats">
+    <div class="stat">All Orders<strong id="adminTotal">0</strong></div>
+    <div class="stat">Pending<strong id="pending">0</strong></div>
+   </div>
+  </div>
+  <div id="adminList" class="card">No orders yet.</div>
+  <button class="danger" onclick="clearOrders()">Clear Demo Orders</button>
+ </section>
+</main>
+
+<footer>© 2026 SMMBOOSTING · Demo Version</footer>
+
+<script>
+let role = "user";
+let orders = JSON.parse(localStorage.getItem("smm_orders") || "[]");
+
+function save(){
+ localStorage.setItem("smm_orders",JSON.stringify(orders));
+ render();
+}
+function toggleRole(){
+ role = role === "user" ? "admin" : "user";
+ document.getElementById("adminTab").classList.toggle("hidden",role!=="admin");
+ showPage(role==="admin"?"admin":"home");
+}
+function showPage(page){
+ document.querySelectorAll("main section").forEach(s=>s.classList.add("hidden"));
+ document.getElementById(page).classList.remove("hidden");
+ render();
+}
+function placeOrder(){
+ const service=document.getElementById("service").value;
+ const link=document.getElementById("link").value.trim();
+ const quantity=document.getElementById("quantity").value;
+ if(!link.startsWith("https://")&&!link.startsWith("http://")){
+  alert("Please enter a valid URL.");
+  return;
+ }
+ orders.push({
+  id:Date.now(),
+  service,link,quantity,
+  status:"Pending"
+ });
+ save();
+ document.getElementById("link").value="";
+ alert("Demo order submitted!");
+ showPage("orders");
+}
+function updateStatus(id,status){
+ orders=orders.map(o=>o.id===id?{...o,status}:o);
+ save();
+}
+function clearOrders(){
+ if(confirm("Delete all demo orders?")){
+  orders=[];
+  save();
+ }
+}
+function render(){
+ document.getElementById("total").textContent=orders.length;
+ document.getElementById("adminTotal").textContent=orders.length;
+ document.getElementById("pending").textContent=orders.filter(o=>o.status==="Pending").length;
+ document.getElementById("orderList").innerHTML=orders.length?
+ orders.map(o=>`<div class="item"><b>#${o.id}</b><p>${o.service}</p><p class="small">${o.link}</p>Status: ${o.status}</div>`).join(""):"No orders yet.";
+ document.getElementById("adminList").innerHTML=orders.length?
+ orders.map(o=>`<div class="item"><b>${o.service}</b><p class="small">${o.link}</p><p>Status: ${o.status}</p><button onclick="updateStatus(${o.id},'Processing')">Processing</button><button onclick="updateStatus(${o.id},'Completed')">Complete</button><button class="danger" onclick="updateStatus(${o.id},'Cancelled')">Cancel</button></div>`).join(""):"No orders yet.";
+}
+render();
+</script>
+</body>
+  </html>
+    
